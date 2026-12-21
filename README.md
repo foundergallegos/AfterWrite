@@ -1,4 +1,4 @@
-# Synathic SDK
+# AfterWrite SDK
 
 > Verify what your AI agent actually did, not what it said it did.
 
@@ -6,17 +6,16 @@
 
     agent_report: create_customer() → "success"
     tool_response: 200 OK
-    synathic_check: checking postgres…
+    afterwrite_check: checking postgres…
     ✘ ROW NOT FOUND
-
     Agent claimed success. The row was never written.
-    Caught by a deterministic database check — not 3 days from a support ticket.
+    Caught by a deterministic database check, not 3 days from a support ticket.
 
-That's what Synathic catches. A "200 OK" from your agent's tool call doesn't mean the database row exists. Synathic checks reality, deterministically — no LLM judging its own work, just SQL.
+That's what AfterWrite catches. A "200 OK" from your agent's tool call doesn't mean the database row exists. AfterWrite checks reality, deterministically, no LLM judging its own work, just SQL.
 
-## What is Synathic?
+## What is AfterWrite?
 
-Synathic is a verification layer for AI agents. After your agent runs, we check your PostgreSQL database to confirm the side effects actually happened.
+AfterWrite is a verification layer for AI agents. After your agent runs, we check your PostgreSQL database to confirm the side effects actually happened.
 
 **Not observability. Not tracing. Verification.**
 
@@ -24,7 +23,7 @@ Synathic is a verification layer for AI agents. After your agent runs, we check 
 
 Error handling catches *explicit* failures, exceptions, non-200s, timeouts. It doesn't catch the failure mode where nothing throws: the write is silently rejected by a downstream validation rule, an async callback fires out of order, or a replica hasn't caught up yet. The logs stay green. Nobody notices until someone reconciles the data days later.
 
-Synathic doesn't replace your error handling, it checks the one thing error handling can't see: whether the state you expected actually landed.
+doesn't replace your error handling, it checks the one thing error handling can't see: whether the state you expected actually landed.
 
 ## Quick Start
 
