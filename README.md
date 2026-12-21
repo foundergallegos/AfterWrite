@@ -1,6 +1,6 @@
 # Synathic SDK
 
-> Verify what your AI agent actually did — not what it said it did.
+> Verify what your AI agent actually did, not what it said it did.
 
 ## The 200 OK that lied
 
@@ -22,9 +22,9 @@ Synathic is a verification layer for AI agents. After your agent runs, we check 
 
 ## Why not just try/except?
 
-Error handling catches *explicit* failures — exceptions, non-200s, timeouts. It doesn't catch the failure mode where nothing throws: the write is silently rejected by a downstream validation rule, an async callback fires out of order, or a replica hasn't caught up yet. The logs stay green. Nobody notices until someone reconciles the data days later.
+Error handling catches *explicit* failures, exceptions, non-200s, timeouts. It doesn't catch the failure mode where nothing throws: the write is silently rejected by a downstream validation rule, an async callback fires out of order, or a replica hasn't caught up yet. The logs stay green. Nobody notices until someone reconciles the data days later.
 
-Synathic doesn't replace your error handling — it checks the one thing error handling can't see: whether the state you expected actually landed.
+Synathic doesn't replace your error handling, it checks the one thing error handling can't see: whether the state you expected actually landed.
 
 ## Quick Start
 
@@ -53,7 +53,7 @@ With `db_dsn`, the SDK checks the customer's Postgres directly; the database cre
 
 By default, postconditions filter against `updated_at > execution_start`. This timestamp is a freshness signal, not proof that this invocation caused the write. If a table does not track updates, pass `timestamp_column=None` to opt out. The SDK annotation is `Optional[str]`.
 
-> **Important today:** `table` and `match_field` must come from a fixed, hardcoded whitelist — currently `customers`, `executions`, `events`, `verifications`, each with a fixed set of allowed columns (see `backend/app/routes.py::ALLOWED_TABLES`). There is no config yet to point Synathic at your own schema. This is the main thing blocking anyone outside this repo from using it as-is — see **Known Limitations**.
+> **Important today:** `table` and `match_field` must come from a fixed, hardcoded whitelist, currently `customers`, `executions`, `events`, `verifications`, each with a fixed set of allowed columns (see `backend/app/routes.py::ALLOWED_TABLES`). There is no config yet to point Synathic at your own schema. This is the main thing blocking anyone outside this repo from using it as-is — see **Known Limitations**.
 
 ## Two verification modes
 
@@ -67,7 +67,7 @@ async def create_customer(email, name):
 
 The SDK sends the event to the backend, which runs postcondition verification in a background task. The function does not wait for the verification result, but it does await event submission.
 
-**Sync** — for high-impact actions (payments, bookings, anything user-facing)
+**Sync**, for high-impact actions (payments, bookings, anything user-facing)
 
 ```python
 @expect(postcondition="row_exists", table="customers", match_field="email", sync=True)
@@ -162,4 +162,4 @@ MIT (open source)
 
 ## Questions / feedback
 
-hellosynathic@gmail.com — direct line to the founder.
+hellosynathic@gmail.com, direct line to the founder.
