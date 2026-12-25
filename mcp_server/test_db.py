@@ -1,7 +1,7 @@
 import sys
 import types
 
-from synathic_mcp import db
+from afterwrite_mcp import db
 
 
 class FakeDatabaseError(Exception):
@@ -283,7 +283,7 @@ def test_field_equals_does_not_match_an_old_row(monkeypatch):
 def test_run_start_requires_a_configured_created_at_column(monkeypatch, tmp_path):
     from datetime import datetime, timezone
 
-    config = tmp_path / "synathic.toml"
+    config = tmp_path / "afterwrite.toml"
     config.write_text(
         '[tables.customers]\ncolumns = ["id", "email"]\n',
         encoding="utf-8",

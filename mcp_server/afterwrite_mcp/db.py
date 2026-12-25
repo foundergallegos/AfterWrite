@@ -49,7 +49,7 @@ class FieldEqualsCheck(TypedDict):
 
 
 Postcondition = RowCheck | FieldEqualsCheck
-_ALLOWLIST_PATH = Path(__file__).resolve().parents[1] / "synathic.toml"
+_ALLOWLIST_PATH = Path(__file__).resolve().parents[1] / "afterwrite.toml"
 
 
 def _error(detail: str) -> VerificationResult:
