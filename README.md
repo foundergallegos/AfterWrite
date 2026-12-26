@@ -130,7 +130,8 @@ Please read these before relying on it:
 - **It is not a defense against a malicious agent.** It catches silent failures and overconfident "done" messages.
 - **New rows only for time-filtered checks.** `verify_field_equals` uses `created_at`, so it does not yet work for updates to rows that existed before the run. Support for `updated_at` is planned.
 - Values arrive as the agent sends them (often strings). Comparing against numeric or other typed columns has not been tested thoroughly.
-- Automated tests currently use mocks for the database layer. Integration tests against a real PostgreSQL are in progress.
+- Unit tests use mocks. Five integration tests run against a real
+  PostgreSQL (see Development); more cases are planned.
 - PostgreSQL only. It reads the database you point it at, so replicas with lag can show stale data. Point it at the primary.
 - Included credentials in `mcp_server/dev` are for local demos only.
 
@@ -153,6 +154,12 @@ python -m pytest mcp_server -q
 `mcp_server/dev/init.sql` creates a demo `customers` table and a read-only `verifier` role. A `docker-compose.yml` is included but still experimental.
 
 The server speaks MCP over stdio, so never print to stdout from server code. Use stderr for logs.
+
+Integration tests need a local database. Start one with
+`mcp_server/dev/local_pg.ps1 start` (Windows, uses your installed
+PostgreSQL), then set `DATABASE_URL` (verifier URL) and
+`AFTERWRITE_TEST_WRITER_URL` (app URL) before running pytest. Without
+them the integration tests are skipped.
 
 ## Contributing
 
